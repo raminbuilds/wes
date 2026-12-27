@@ -1,3 +1,5 @@
+<img width="200" alt="Wes Logo" src="https://github.com/user-attachments/assets/e6319a40-6c02-406b-b56a-1498b4b26c57" />
+
 # Wes for Mac
 
 Open **index.html** to preview the page locally. Keep the assets and downloads folders beside it.
