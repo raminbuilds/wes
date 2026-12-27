@@ -2,59 +2,148 @@
 
 # Wes for Mac
 
-Open **index.html** to preview the page locally. Keep the assets and downloads folders beside it.
+Wes is a native macOS practice app for guitarists, with tools for tuning, ear training, jazz study, rehearsal, and keeping musical ideas together. Created and directed by [Ramin](https://github.com/raminbuilds).
 
-## Publish once
+**[Download Wes for Mac](https://raminbuilds.github.io/wes/)** · **[Browse available versions](https://raminbuilds.github.io/wes/#releases)** · **[App source](https://github.com/raminbuilds/wes-app)**
 
-1. Create a dedicated GitHub repository with a main branch. A public repo works with GitHub Free. Everything in the published site will be public.
-2. Use GitHub Desktop or Git to put the **contents** of this folder at the repository root. Include the hidden `.github/workflows/pages.yml` file. In Finder, press Command Shift . to show hidden files. The app ZIPs are too large for the browser uploader.
-3. Commit and push to `main`. In the repository, open **Settings → Pages → Build and deployment** and choose **GitHub Actions** as the source.
-4. Open **Actions → Publish Wes**. If the initial push ran before Pages was enabled, choose **Run workflow** on main. Open the deployment URL once the workflow succeeds.
+This repository contains the download website, its publishing workflow, and packaged Mac builds. The website runs in your browser. Download and install Wes to use the practice tools.
 
-[GitHub Pages workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+## Install or update Wes
 
-## Ship a new version
+The current release is **Wes 5.2**, for **macOS 13 or later**, with support for **Apple silicon and Intel Macs**. The download page shows the requirements for each release.
 
-1. Zip the built Wes.app with Wes.app at the top level of the archive. Put the ZIP in `downloads/`, for example `downloads/Wes-5.3-macOS.zip`. Use the app’s actual version number.
-2. Optionally add `downloads/Wes-5.3.txt` with a short plain-text description of what changed.
-3. Commit and push to main. The highest numeric version becomes the main download. Each earlier ZIP stays available in Releases while it remains in downloads.
+1. Visit the download page and click **Download for Mac**.
+2. Double-click the downloaded ZIP in Finder to extract `Wes.app`.
+3. Quit Wes if it is running, then drag `Wes.app` into **Applications**. Choose **Replace** when updating an existing installation.
+4. Open Wes from Applications. Allow microphone access when using guitar input, tuning, or recording.
 
-The workflow checks the app identifier, version, binary architecture and ZIP integrity. It calculates file sizes and SHA-256 checksums. If the build fails, check the Actions log. The previous deployment stays online.
+Keep one installed copy in Applications to avoid duplicate app icons. Older builds can be kept as ZIP archives. Your saved content is stored separately under `~/Library/Application Support/Wes`.
 
-## Maintenance
+> [!NOTE]
+> The current builds are locally signed and have not been notarized by Apple. macOS may require approval in **System Settings → Privacy & Security** before opening Wes. Only approve a download you trust.
 
-- Run `python3 build.py` to refresh the local index.html preview. Actions builds its own copy on every push. Edit page.html for copy, assets/style.css for styling and assets/main.js for the audio player and screenshot tour.
-- The included builds are locally signed. Update the installation notice in page.html when distributing notarized builds.
-- Remove older ZIPs and matching text files to trim the live archive. Git history retains old binaries, so consider GitHub Releases for long-term storage as the catalog grows.
+## What you can practice
 
-## Repository layout for Ramin
+- Tune your guitar with note and cents feedback.
+- Practice intervals and fretboard listening with guitar input.
+- Explore chords, movable voicings, and jazz guitar lessons.
+- Rehearse with instrument choices, a mixer, and adjustable accompaniment.
+- Follow Jazz Lock-in exercises or read the continuous syllabus.
+- Set a metronome tempo, time signature, click sound, and beat accents.
+- Keep local notes with formatting, attachments, screenshots, and recorded guitar ideas.
 
-Use raminbuilds/wes for this website and raminbuilds/wes-app for the Swift project. The expected website address is https://raminbuilds.github.io/wes/ after Pages is enabled and deployment succeeds.
+The included app has original practice studies. Other repertoire and melody playback depend on material imported into your local library. Pitch, chord, and timing feedback are practice estimates and depend on the input signal and setup.
 
-For the website, keep the complete contents of this folder at the repository root, including hidden files. Do not upload the enclosing Wes-Pages folder or the website ZIP itself.
+> [!WARNING]
+> Wes and this website are provided “as is,” without warranties of any kind.
+
+## Website files
 
 ```text
 wes/
-  .github/workflows/pages.yml
-  .gitignore
-  README.md
-  build.py
-  page.html
-  index.html
-  assets/
-  downloads/
-    Wes-5.2-macOS.zip
-    Wes-5.2.txt
-    Wes-5.1-macOS.zip
-    Wes-5.1.txt
+├── .github/
+│   └── workflows/
+│       └── pages.yml
+├── .gitignore
+├── README.md
+├── build.py
+├── page.html
+├── index.html
+├── assets/
+└── downloads/
+    ├── Wes-5.2-macOS.zip
+    ├── Wes-5.2.txt
+    ├── Wes-5.1-macOS.zip
+    └── Wes-5.1.txt
 ```
 
-On GitHub's create-repository screen, use Public, README off, no generated gitignore and no license unless you have chosen one. This folder already provides README.md and .gitignore. A public repository alone does not make the project open source. Keep the description as “A practice assistant for jazz guitarists on macOS” until an appropriate license is added. Preserve third-party license notices in the app source and distributions.
+| File or folder | Purpose |
+| --- | --- |
+| `page.html` | Template for website text and layout |
+| `assets/` | Styles, scripts, logo, screenshots, and audio preview |
+| `downloads/` | Built Mac ZIPs and optional release notes |
+| `build.py` | Validates releases and generates the download page |
+| `index.html` | Generated page for local preview |
+| `.github/workflows/pages.yml` | Builds and deploys the website on pushes to `main` |
+| `.gitignore` | Excludes generated output, caches, local environment files, and unpacked apps |
 
-After creating the empty wes repository, clone it using GitHub Desktop. Open the clone in Finder and copy this folder's contents into it. Press Command Shift . to include .github and .gitignore. In GitHub Desktop, commit with “Publish Wes download page” and click Push origin. Enable Pages with GitHub Actions as described above.
+The workflow publishes a generated `_site/` directory. It does not compile the Swift application or commit the generated page back to the repository.
 
-For wes-app, extract the latest source archive and copy the contents of its Wes folder into the cloned repository. Include Package.swift, BuildApp.sh, Wes.xcodeproj, Sources, Resources, Tests, Tools, README.md and the supplied .gitignore. Preserve all bundled license files. Keep .build, dist, DerivedData and personal Xcode settings out of version control using that gitignore. Do not copy your Application Support folder, personal notes, recordings or imported music library into either repository.
+## Preview the website locally
 
-For each iteration, update the files in wes-app with the new source and commit them. Add the corresponding built Mac ZIP to wes/downloads, add an optional matching text changelog, commit and push. The website does not compile the Swift app. The ZIP's name must match its embedded app version, so renaming an old ZIP does not create a new version.
+Clone this repository using GitHub Desktop or Git. From the repository folder, run the following command with Python 3 installed.
 
-Wait for Actions → Publish Wes to succeed, then refresh the live page and check the version under Download for Mac. Deployment is automatic but is not instantaneous. Cached or already-open pages may need a refresh. A failed build leaves the previous deployment online. No manual link editing is needed.
+```sh
+python3 build.py
+```
+
+Open `index.html` in your browser. Keep `assets/` and `downloads/` beside it so images, previews, and downloads work. The build script uses Python's standard library and needs no additional packages.
+
+Edit `page.html` to change website copy. Edit `assets/style.css` for styling and `assets/main.js` for interactions. Rebuild after changing the template or releases. Direct edits to `index.html` are overwritten by the build.
+
+## Configure GitHub Pages
+
+The main website is available at **https://raminbuilds.github.io/wes/**. These steps are for maintainers configuring or repairing deployment, or setting up a fork.
+
+1. Keep the website files at the repository root, including `.github/workflows/pages.yml` and `.gitignore`. If starting from the website ZIP, copy the contents of `Wes-Pages` into the repository.
+2. Use the `main` branch, or update the workflow's branch setting to match your repository.
+3. Open **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
+4. Push your changes, or open **Actions → Publish Wes → Run workflow** and select `main`.
+5. Wait for a successful run, then open the deployment URL. Forks will have their own URL.
+
+If copying files in Finder, press **Command–Shift–.** to reveal hidden files. Use GitHub Desktop or Git for the release ZIPs because the current builds exceed GitHub's 25 MiB browser-upload limit. [GitHub file limits](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)
+
+[GitHub Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+
+## Publish a new Wes version
+
+Build and test the new Mac application before updating this website. The website publishes the ZIP you supply.
+
+1. Give the app its new version number and build it. Use a stable numeric version such as `5.3` or `5.3.1`.
+2. Package the app with `Wes.app` directly at the ZIP's top level. For version 5.3, name it `Wes-5.3-macOS.zip` and place it in `downloads/`.
+3. Optionally add `downloads/Wes-5.3.txt` containing a short, plain-text changelog. Match the version spelling in the ZIP filename exactly.
+4. Run `python3 build.py` locally to validate the archive and refresh the preview.
+5. Commit the new files and push to `main` using GitHub Desktop or Git.
+6. Wait for **Actions → Publish Wes** to finish successfully. Refresh the live website, check the displayed version, and try the download button.
+
+For example, the next release would add these files.
+
+```text
+downloads/Wes-5.3-macOS.zip
+downloads/Wes-5.3.txt
+```
+
+**The highest numeric version automatically becomes the main download.** No manual download-link changes are needed. Version 5.10 sorts after 5.9. Deployment takes time, and an already-open page may need refreshing.
+
+The script checks the app identifier, embedded version, supported binary architecture, and ZIP integrity. It generates file sizes, minimum macOS requirements, and SHA-256 checksums. These checks do not replace testing the application or Apple signing and notarization.
+
+Renaming an old ZIP does not create a new release. The filename must match the version inside the app. Keep one archive per version, and use a new version number for revised builds. Prerelease names such as `5.3-beta` are not supported by the current script.
+
+Earlier versions remain in the website's **Releases** section while their ZIPs remain in `downloads/`. This section is generated from repository files. Creating a release in GitHub's separate Releases interface does not update the website with the current workflow.
+
+## Troubleshooting deployment
+
+| Symptom | What to check |
+| --- | --- |
+| `Get Pages site failed` or `HttpError: Not Found` at `configure-pages` | Set **Settings → Pages → Source** to **GitHub Actions**, then re-run the failed workflow. |
+| `Add a Wes Mac ZIP to downloads/` | Commit at least one valid Mac build under the root `downloads/` folder. |
+| `Expected Wes-VERSION-macOS.zip` | Check the ZIP filename. Keep source archives and other ZIPs outside `downloads/`. |
+| App version mismatch | Package the correct new build. Changing only the ZIP filename is insufficient. |
+| Missing `Wes.app/Contents/Info.plist` | Check the archive structure. The app must be at the top level, without an enclosing release folder. |
+| Duplicate version | Keep one ZIP per numeric version. `5.3` and `5.3.0` count as the same version. |
+| The website still shows an older release | Confirm the push reached `main`, check the latest workflow result, and refresh the live page. |
+| Local `--publish` build reports `_site` already exists | Use `python3 build.py` for normal preview. The deployment command expects a fresh `_site` destination. |
+
+Open the failed job in **Actions → Publish Wes** and expand the red step for the actual error. A failed run does not replace an existing successful deployment. If no deployment has succeeded yet, the site will not be available.
+
+## Source code and maintenance
+
+The Swift application source, resources, tests and build instructions are in [raminbuilds/wes-app](https://github.com/raminbuilds/wes-app). See [Build from source](https://github.com/raminbuilds/wes-app#project) to create a Mac build.
+
+For each iteration, commit the app changes in `wes-app`, then [publish the tested Mac ZIP](#publish-a-new-wes-version) in `wes`. Pushing source changes alone leaves the download unchanged.
+
+Remove older ZIPs and their matching text files to trim the deployed archive, keeping at least one valid release. Git history retains previous binaries. Moving downloads to GitHub Releases is an option for a growing catalog, but requires changes to the website's build and download logic.
+
+Update the installation notice in `page.html` and this README when signing, notarization, or system requirements change. Keep personal notes, recordings, and imported music libraries out of the website repository.
+
+No project-wide license is currently included in this repository. Public visibility alone does not establish an open-source license. Preserve existing third-party notices when distributing the app. [GitHub licensing guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)
