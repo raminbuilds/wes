@@ -100,6 +100,7 @@ If copying files in Finder, press **Command–Shift–.** to reveal hidden files
 
 [GitHub Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 
+<a id="publish-a-new-wes-version"></a>
 ## ⬆️ Publish a new Wes version
 
 Build and test the new Mac application before updating this website. The website publishes the ZIP you supply.
