@@ -48,6 +48,7 @@ wes/
 │   └── workflows/
 │       └── pages.yml
 ├── .gitignore
+├── LICENSE
 ├── README.md
 ├── build.py
 ├── page.html
@@ -62,6 +63,7 @@ wes/
 
 | File or folder | Purpose |
 | --- | --- |
+| `LICENSE` | MIT license for the website project |
 | `page.html` | Template for website text and layout |
 | `assets/` | Styles, scripts, logo, screenshots, and audio preview |
 | `downloads/` | Built Mac ZIPs and optional release notes |
@@ -141,7 +143,7 @@ Open the failed job in **Actions → Publish Wes** and expand the red step for t
 
 ## 🦾 Source code and maintenance
 
-The Swift application source, resources, tests and build instructions are in [raminbuilds/wes-app](https://github.com/raminbuilds/wes-app). See [Build from source](https://github.com/raminbuilds/wes-app#project) to create a Mac build.
+The open-source Swift application code, resources, tests and build instructions are in [raminbuilds/wes-app](https://github.com/raminbuilds/wes-app). See [Build from source](https://github.com/raminbuilds/wes-app#project) to create a Mac build.
 
 For each iteration, commit the app changes in `wes-app`, then [publish the tested Mac ZIP](#publish-a-new-wes-version) in `wes`. Pushing source changes alone leaves the download unchanged.
 
@@ -149,4 +151,19 @@ Remove older ZIPs and their matching text files to trim the deployed archive, ke
 
 Update the installation notice in `page.html` and this README when signing, notarization, or system requirements change. Keep personal notes, recordings, and imported music libraries out of the website repository.
 
-No project-wide license is currently included in this repository. Public visibility alone does not establish an open-source license. Preserve existing third-party notices when distributing the app. [GitHub licensing guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)
+## 📄 License and third-party materials
+
+The website project is open source under the [MIT License](LICENSE). You may use, copy, modify, and distribute the covered software, including commercially, subject to the license terms. Keep the copyright and permission notices with copies or substantial portions of the software.
+
+The [Wes application source](https://github.com/raminbuilds/wes-app) is also available under the MIT License. Check that repository's license and notices when using or redistributing the app.
+
+Some materials have their own rights or license terms. The MIT license for this repository does not replace those terms.
+
+- **TinySoundFont** is included in the app under its own MIT license. Preserve its copyright and license notice.
+- **GeneralUser GS** is included in the app under its own license. See its license file in the app source for its terms and the author's note about sample origins.
+- **Music, imported charts, and melodies** may be subject to rights held by their respective creators. The app and website licenses do not grant rights to third-party music.
+- **Wes branding and media**, including the logo, screenshots, and audio preview, should be checked for their applicable rights before reuse.
+
+The downloadable app ZIPs include third-party components. Review the notices included with the app and source when redistributing them.
+
+See the [Wes app credits](https://github.com/raminbuilds/wes-app#chart-format-and-credits) for more information about included and referenced materials.
