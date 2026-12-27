@@ -1,0 +1,16 @@
+# Generated site and local caches
+_site/
+__pycache__/
+*.pyc
+.DS_Store
+.AppleDouble/
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+
+# Unpacked applications do not belong in the website repository
+*.app/
+
+# Release ZIPs in downloads/ are intentionally tracked
