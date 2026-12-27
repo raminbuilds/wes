@@ -1,16 +1,17 @@
-<img width="200" alt="Wes Logo" src="https://github.com/user-attachments/assets/e6319a40-6c02-406b-b56a-1498b4b26c57" />
+<img width="200" alt="Wes Logo" src="assets/icon.png" />
 
 # Wes for Mac
 
-Wes is a native macOS practice app for guitarists, with tools for tuning, ear training, jazz study, rehearsal, and keeping musical ideas together. Created and directed by [Ramin](https://github.com/raminbuilds).
+Wes is a native macOS practice app for guitarists, with tools for tuning, ear training, jazz study, rehearsal, and keeping musical ideas together.
 
-**[Download Wes for Mac](https://raminbuilds.github.io/wes/)** · **[Browse available versions](https://raminbuilds.github.io/wes/#releases)** · **[App source](https://github.com/raminbuilds/wes-app)**
+[Download Wes for Mac](https://raminbuilds.github.io/wes/) ·
+[View the app source](https://github.com/raminbuilds/wes-app)
 
 This repository contains the download website, its publishing workflow, and packaged Mac builds. The website runs in your browser. Download and install Wes to use the practice tools.
 
-## Install or update Wes
+## ⬇️ Install or update Wes
 
-The current release is **Wes 5.2**, for **macOS 13 or later**, with support for **Apple silicon and Intel Macs**. The download page shows the requirements for each release.
+Visit the download page for the latest release and system requirements.
 
 1. Visit the download page and click **Download for Mac**.
 2. Double-click the downloaded ZIP in Finder to extract `Wes.app`.
@@ -20,9 +21,9 @@ The current release is **Wes 5.2**, for **macOS 13 or later**, with support for 
 Keep one installed copy in Applications to avoid duplicate app icons. Older builds can be kept as ZIP archives. Your saved content is stored separately under `~/Library/Application Support/Wes`.
 
 > [!NOTE]
-> The current builds are locally signed and have not been notarized by Apple. macOS may require approval in **System Settings → Privacy & Security** before opening Wes. Only approve a download you trust.
+> The current builds are locally signed and have not been notarized by Apple. macOS may require approval in **System Settings → Privacy & Security** before opening Wes. Only approve a download if you trust its source.
 
-## What you can practice
+## 🎸 What you can practice
 
 - Tune your guitar with note and cents feedback.
 - Practice intervals and fretboard listening with guitar input.
@@ -37,7 +38,9 @@ The included app has original practice studies. Other repertoire and melody play
 > [!WARNING]
 > Wes and this website are provided “as is,” without warranties of any kind.
 
-## Website files
+## 🗂️ Website files
+
+Example repository layout:
 
 ```text
 wes/
@@ -69,7 +72,7 @@ wes/
 
 The workflow publishes a generated `_site/` directory. It does not compile the Swift application or commit the generated page back to the repository.
 
-## Preview the website locally
+## 🔬 Preview the website locally
 
 Clone this repository using GitHub Desktop or Git. From the repository folder, run the following command with Python 3 installed.
 
@@ -81,7 +84,7 @@ Open `index.html` in your browser. Keep `assets/` and `downloads/` beside it so 
 
 Edit `page.html` to change website copy. Edit `assets/style.css` for styling and `assets/main.js` for interactions. Rebuild after changing the template or releases. Direct edits to `index.html` are overwritten by the build.
 
-## Configure GitHub Pages
+## 🔧 Configure GitHub Pages
 
 The main website is available at **https://raminbuilds.github.io/wes/**. These steps are for maintainers configuring or repairing deployment, or setting up a fork.
 
@@ -95,7 +98,7 @@ If copying files in Finder, press **Command–Shift–.** to reveal hidden files
 
 [GitHub Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 
-## Publish a new Wes version
+## ⬆️ Publish a new Wes version
 
 Build and test the new Mac application before updating this website. The website publishes the ZIP you supply.
 
@@ -121,7 +124,7 @@ Renaming an old ZIP does not create a new release. The filename must match the v
 
 Earlier versions remain in the website's **Releases** section while their ZIPs remain in `downloads/`. This section is generated from repository files. Creating a release in GitHub's separate Releases interface does not update the website with the current workflow.
 
-## Troubleshooting deployment
+## ⚙️ Troubleshooting deployment
 
 | Symptom | What to check |
 | --- | --- |
@@ -136,7 +139,7 @@ Earlier versions remain in the website's **Releases** section while their ZIPs r
 
 Open the failed job in **Actions → Publish Wes** and expand the red step for the actual error. A failed run does not replace an existing successful deployment. If no deployment has succeeded yet, the site will not be available.
 
-## Source code and maintenance
+## 🦾 Source code and maintenance
 
 The Swift application source, resources, tests and build instructions are in [raminbuilds/wes-app](https://github.com/raminbuilds/wes-app). See [Build from source](https://github.com/raminbuilds/wes-app#project) to create a Mac build.
 
