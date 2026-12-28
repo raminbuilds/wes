@@ -40,35 +40,15 @@ The included app has original practice studies. Other repertoire and melody play
 
 ## 🗂️ Website files
 
-Example repository layout:
-
-```text
-wes/
-├── .github/
-│   └── workflows/
-│       └── pages.yml
-├── .gitignore
-├── LICENSE
-├── README.md
-├── build.py
-├── page.html
-├── index.html
-├── assets/
-└── downloads/
-    ├── Wes-5.2-macOS.zip
-    ├── Wes-5.2.txt
-    ├── Wes-5.1-macOS.zip
-    └── Wes-5.1.txt
-```
-
 | File or folder | Purpose |
 | --- | --- |
 | `LICENSE` | MIT license for the website project |
 | `page.html` | Template for website text and layout |
-| `assets/` | Styles, scripts, logo, screenshots, and audio preview |
+| `assets/` | Styles, scripts, logo, screenshots, and audio previews |
 | `downloads/` | Built Mac ZIPs and optional release notes |
 | `build.py` | Validates releases and generates the download page |
-| `index.html` | Generated page for local preview |
+| `_preview/index.html` | Generated local page, ignored by Git |
+| `test_site.py` and `tests/browser.cjs` | Download, link, layout and interaction checks |
 | `.github/workflows/pages.yml` | Builds and deploys the website on pushes to `main` |
 | `.gitignore` | Excludes generated output, caches, local environment files, and unpacked apps |
 
@@ -76,13 +56,16 @@ The workflow publishes a generated `_site/` directory. It does not compile the S
 
 ## 🔬 Preview the website locally
 
-Clone this repository using GitHub Desktop or Git. From the repository folder, run the following command with Python 3 installed.
+From the repository folder, use Python 3 to build and check the page.
 
 ```sh
 python3 build.py
+python3 test_site.py
 ```
 
-Open `index.html` in your browser. Keep `assets/` and `downloads/` beside it so images, previews, and downloads work. The build script uses Python's standard library and needs no additional packages.
+Open `_preview/index.html` in your browser. Python builds a standalone preview with the local assets and downloads, then the checker verifies links, release order and checksums. The preview uses only the Python standard library.
+
+The Pages workflow also runs [browser checks](tests/browser.cjs) at phone, tablet and desktop widths. To run them locally with Node.js, install Playwright and Chromium once using the commands in [pages.yml](.github/workflows/pages.yml), then run `node tests/browser.cjs _preview`.
 
 Edit `page.html` to change website copy. Edit `assets/style.css` for styling and `assets/main.js` for interactions. Rebuild after changing the template or releases. Direct edits to `index.html` are overwritten by the build.
 
@@ -108,11 +91,11 @@ Build and test the new Mac application before updating this website. The website
 1. Give the app its new version number and build it. Use a stable numeric version such as `5.3` or `5.3.1`.
 2. Package the app with `Wes.app` directly at the ZIP's top level. For version 5.3, name it `Wes-5.3-macOS.zip` and place it in `downloads/`.
 3. Optionally add `downloads/Wes-5.3.txt` containing a short, plain-text changelog. Match the version spelling in the ZIP filename exactly.
-4. Run `python3 build.py` locally to validate the archive and refresh the preview.
+4. Run `python3 build.py && python3 test_site.py`. Review the download link and release notes in the preview.
 5. Commit the new files and push to `main` using GitHub Desktop or Git.
 6. Wait for **Actions → Publish Wes** to finish successfully. Refresh the live website, check the displayed version, and try the download button.
 
-For example, the next release would add these files.
+For example, a release of Wes 5.3 would add these files.
 
 ```text
 downloads/Wes-5.3-macOS.zip
@@ -125,7 +108,7 @@ The script checks the app identifier, embedded version, supported binary archite
 
 Renaming an old ZIP does not create a new release. The filename must match the version inside the app. Keep one archive per version, and use a new version number for revised builds. Prerelease names such as `5.3-beta` are not supported by the current script.
 
-Earlier versions remain in the website's **Releases** section while their ZIPs remain in `downloads/`. This section is generated from repository files. Creating a release in GitHub's separate Releases interface does not update the website with the current workflow.
+The **Releases** section lists the ZIPs in `downloads/`. The **Added** date comes from the commit that added the ZIP, when Git history is available. GitHub Release snapshots belong in [wes-app](https://github.com/raminbuilds/wes-app/releases). A snapshot alone leaves the website download unchanged.
 
 ## ⚙️ Troubleshooting deployment
 
@@ -163,7 +146,7 @@ Some materials have their own rights or license terms. The MIT license for this 
 - **TinySoundFont** is included in the app under its own MIT license. Preserve its copyright and license notice.
 - **GeneralUser GS** is included in the app under its own license. See its license file in the app source for its terms and the author's note about sample origins.
 - **Music, imported charts, and melodies** may be subject to rights held by their respective creators. The app and website licenses do not grant rights to third-party music.
-- **Wes branding and media**, including the logo, screenshots, and audio preview, should be checked for their applicable rights before reuse.
+- **Wes branding and media**, including the logo, screenshots, and audio previews, should be checked for their applicable rights before reuse.
 
 The downloadable app ZIPs include third-party components. Review the notices included with the app and source when redistributing them.
 

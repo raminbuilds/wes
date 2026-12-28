@@ -1,5 +1,10 @@
 """Build Wes Pages from the app ZIPs, using only Python's standard library."""
+import argparse
+from array import array
 import hashlib
+import math
+import subprocess
+import wave
 import html
 from pathlib import Path
 import plistlib
@@ -53,7 +58,41 @@ def inspect(path):
     return key,dict(title=m[1],url="downloads/"+path.name,size=f"{path.stat().st_size/1e6:.1f} MB",
                     os=html.escape(info["LSMinimumSystemVersion"]),cpu=cpu,checksum=digest.hexdigest())
 
-def build(publish=False):
+def preview(label, filename, selected):
+    """Each bar measures its own slice of the audio in both channels."""
+    bars = 56
+    with wave.open(str(BASE/"assets"/filename), "rb") as audio:
+        if audio.getsampwidth() != 2 or audio.getnframes() < bars:
+            raise ValueError("Expected 16-bit PCM audio for "+filename)
+        frames = audio.getnframes()
+        duration = frames/audio.getframerate()
+        levels = []
+        for i in range(bars):
+            data = array("h", audio.readframes((i+1)*frames//bars - i*frames//bars))
+            if sys.byteorder != "little":
+                data.byteswap()
+            levels.append(math.sqrt(sum(sample*sample for sample in data)/len(data)))
+    peak = max(levels)
+    if not peak:
+        raise ValueError("Silent preview "+filename)
+    values = ",".join(str(round(26*level/peak)) for level in levels)
+    return (f'<button type="button" data-audio="assets/{filename}" data-duration="{duration:.3f}" '
+            f'data-wave="{values}" aria-pressed="{str(selected).lower()}">{label}</button>')
+
+
+def added_date(url):
+    if not (BASE/".git").exists():
+        return ""
+    try:
+        result = subprocess.check_output(
+            ["git", "log", "-1", "--diff-filter=A", "--format=%as", "--", url],
+            cwd=BASE, text=True, stderr=subprocess.DEVNULL).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return ""
+    return f' <span class="added">Added {result}</span>' if re.fullmatch(r"\d{4}-\d{2}-\d{2}",result) else ""
+
+
+def build(dest):
     releases = {}
     folder = BASE/"downloads"
     for path in folder.glob("*.zip"):
@@ -68,26 +107,41 @@ def build(publish=False):
     for key in sorted(releases,reverse=True):
         item = releases[key]
         note = (folder/("Wes-"+item["title"]+".txt"))
-        description = html.escape(note.read_text().strip()) if note.exists() else ""
+        description = html.escape(note.read_text(encoding="utf-8").strip()) if note.exists() else ""
+        item["added"] = added_date(item["url"])
         badge = '<span class="badge">Latest</span>' if key==max(releases) else ''
         rows.append(('''<article><div><h3>Wes {title} {badge}</h3>
-<p>{description}</p><small>macOS {os}+ &nbsp; · &nbsp; {cpu} &nbsp; · &nbsp; {size}</small>
-<details><summary>SHA-256</summary><code>{checksum}</code></details></div>
+<p>{description}</p><small>macOS {os}+ &nbsp; · &nbsp; {cpu} &nbsp; · &nbsp; {size}{added}</small>
+<details><summary>SHA-256</summary><code>{checksum}</code> <button class="copy" aria-live="polite" hidden>Copy checksum</button></details></div>
 <a class="outline" href="{url}" download aria-label="Download Wes {title} for Mac">Download <span aria-hidden="true">↓</span></a></article>''').format(**item,description=description,badge=badge))
     page = (BASE/"page.html").read_text()
-    for k,v in dict(latest,rows="\n".join(rows)).items():
-        page = page.replace("@@"+k+"@@",v)
-    dest = BASE
-    if publish:
-        dest = BASE/"_site"
-        dest.mkdir(exist_ok=False)
-        shutil.copytree(BASE/"assets",dest/"assets")
-        (dest/"downloads").mkdir()
-        for item in releases.values():
-            shutil.copyfile(BASE/item["url"],dest/item["url"])
-    (dest/"index.html").write_text(page)
-    print("Latest Wes",latest["title"],"·",len(rows),"releases")
+    tracks = [("Swing","band.wav"),("Bossa nova","bossa.wav"),("Ballad","ballad.wav")]
+    previews = "".join(preview(name,file,i==0) for i,(name,file) in enumerate(tracks))
+    values = dict(latest,rows="\n".join(rows),previews=previews)
+    page = re.sub(r"@@(\w+)@@",lambda token:values[token[1]],page)
+    if dest.resolve() == BASE or any(parent in dest.resolve().parents or dest.resolve()==parent
+                                     for parent in (BASE/"assets", BASE/"downloads", BASE/".git")):
+        raise ValueError("Use a separate output directory")
+    dest.mkdir(exist_ok=True,parents=True)
+    shutil.copytree(BASE/"assets",dest/"assets",dirs_exist_ok=True)
+    (dest/"downloads").mkdir(exist_ok=True)
+    size = 0
+    for item in releases.values():
+        src = BASE/item["url"]
+        size += src.stat().st_size
+        shutil.copyfile(src,dest/item["url"])
+    if size > 500_000_000:
+        print("Archive exceeds 500 MB. Review older downloads and GitHub release storage.",file=sys.stderr)
+    (dest/"index.html").write_text(page,encoding="utf-8")
+    print("Latest Wes",latest["title"],"·",len(rows),"releases ·",dest/"index.html")
 
 if __name__=="__main__":
-    build("--publish" in sys.argv)
-
+    parser=argparse.ArgumentParser(description=__doc__)
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument("--publish",action="store_true")
+    mode.add_argument("--output",type=Path)
+    args=parser.parse_args()
+    dest=args.output or BASE/("_site" if args.publish else "_preview")
+    if args.publish and dest.exists():
+        parser.error("Use a fresh _site directory for publication.")
+    build(dest)

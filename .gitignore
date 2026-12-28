@@ -14,3 +14,6 @@ __pycache__/
 *.app/
 
 # Release ZIPs in downloads/ are intentionally tracked
+
+/_preview/
+/node_modules/
