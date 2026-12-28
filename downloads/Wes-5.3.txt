@@ -1,0 +1,4 @@
+- Standards gets a reworked bossa nova groove with syncopated guitar and percussion, a Straight feel, and drum kit switching during playback.
+- Guitar recordings in Notes appear as small play buttons in the text. Click one to play, pause, or scrub. Use Storage to review and clear unused attachments.
+- Wes can reconnect to the same audio interface and channel after a disconnect. The tuner and backing tracks share the same A4 reference, and ear training pauses scoring during examples and lets you adjust pitch tolerance.
+- Jazz Lock-in adds noise and timing checks and lets you compare recent takes recorded with matching settings.
